@@ -1,0 +1,200 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://example.org/university"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://example.org/university">
+    <Prefix name="" IRI="http://www.semanticweb.org/admin/ontologies/2026/9/untitled-ontology-5/"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+
+    <!-- Классы -->
+    <Declaration><Class IRI="#CompletedCourse"/></Declaration>
+    <Declaration><Class IRI="#Course"/></Declaration>
+    <Declaration><Class IRI="#HighAchiever"/></Declaration>
+    <Declaration><Class IRI="#Instructor"/></Declaration>
+    <Declaration><Class IRI="#Student"/></Declaration>
+
+    <!-- Объектные свойства -->
+    <Declaration><ObjectProperty IRI="#enrolledIn"/></Declaration>
+    <Declaration><ObjectProperty IRI="#mentoredBy"/></Declaration>
+    <Declaration><ObjectProperty IRI="#teaches"/></Declaration>
+
+    <!-- Свойства данных -->
+    <Declaration><DataProperty IRI="#courseHours"/></Declaration>
+    <Declaration><DataProperty IRI="#courseTitle"/></Declaration>
+    <Declaration><DataProperty IRI="#department"/></Declaration>
+    <Declaration><DataProperty IRI="#email"/></Declaration>
+    <Declaration><DataProperty IRI="#grade"/></Declaration>
+    <Declaration><DataProperty IRI="#instructorName"/></Declaration>
+    <Declaration><DataProperty IRI="#studentName"/></Declaration>
+
+    <!-- Экземпляры -->
+    <Declaration><NamedIndividual IRI="#ImilDamirovich"/></Declaration>
+    <Declaration><NamedIndividual IRI="#VeronikaValerievna"/></Declaration>
+    <Declaration><NamedIndividual IRI="#ivanPetrov"/></Declaration>
+    <Declaration><NamedIndividual IRI="#mariaSidorova"/></Declaration>
+    <Declaration><NamedIndividual IRI="#annaSmirnova"/></Declaration>
+    <Declaration><NamedIndividual IRI="#lyubimaEgor"/></Declaration>
+    <Declaration><NamedIndividual IRI="#oit102"/></Declaration>
+    <Declaration><NamedIndividual IRI="#ots101"/></Declaration>
+    <Declaration><AnnotationProperty IRI="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled"/></Declaration>
+
+    <!-- Иерархия классов -->
+    <SubClassOf><Class IRI="#CompletedCourse"/><Class IRI="#Course"/></SubClassOf>
+    <SubClassOf><Class IRI="#HighAchiever"/><Class IRI="#Student"/></SubClassOf>
+
+    <!-- Преподаватели -->
+    <ClassAssertion><Class IRI="#Instructor"/><NamedIndividual IRI="#ImilDamirovich"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Instructor"/><NamedIndividual IRI="#VeronikaValerievna"/></ClassAssertion>
+
+    <!-- Студенты (HighAchiever для Анны и Любимы выводится правилом) -->
+    <ClassAssertion><Class IRI="#HighAchiever"/><NamedIndividual IRI="#ivanPetrov"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Student"/><NamedIndividual IRI="#ivanPetrov"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Student"/><NamedIndividual IRI="#mariaSidorova"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Student"/><NamedIndividual IRI="#annaSmirnova"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Student"/><NamedIndividual IRI="#lyubimaEgor"/></ClassAssertion>
+
+    <!-- Курсы -->
+    <ClassAssertion><Class IRI="#CompletedCourse"/><NamedIndividual IRI="#oit102"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Course"/><NamedIndividual IRI="#oit102"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#CompletedCourse"/><NamedIndividual IRI="#ots101"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Course"/><NamedIndividual IRI="#ots101"/></ClassAssertion>
+
+    <!-- Связи -->
+    <ObjectPropertyAssertion><ObjectProperty IRI="#teaches"/><NamedIndividual IRI="#ImilDamirovich"/><NamedIndividual IRI="#ots101"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#teaches"/><NamedIndividual IRI="#VeronikaValerievna"/><NamedIndividual IRI="#oit102"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#enrolledIn"/><NamedIndividual IRI="#ivanPetrov"/><NamedIndividual IRI="#ots101"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#mentoredBy"/><NamedIndividual IRI="#ivanPetrov"/><NamedIndividual IRI="#ImilDamirovich"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#enrolledIn"/><NamedIndividual IRI="#mariaSidorova"/><NamedIndividual IRI="#oit102"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#mentoredBy"/><NamedIndividual IRI="#mariaSidorova"/><NamedIndividual IRI="#VeronikaValerievna"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#enrolledIn"/><NamedIndividual IRI="#annaSmirnova"/><NamedIndividual IRI="#oit102"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#mentoredBy"/><NamedIndividual IRI="#annaSmirnova"/><NamedIndividual IRI="#VeronikaValerievna"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#enrolledIn"/><NamedIndividual IRI="#lyubimaEgor"/><NamedIndividual IRI="#oit102"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#mentoredBy"/><NamedIndividual IRI="#lyubimaEgor"/><NamedIndividual IRI="#VeronikaValerievna"/></ObjectPropertyAssertion>
+
+    <!-- Данные: преподаватели -->
+    <DataPropertyAssertion><DataProperty IRI="#department"/><NamedIndividual IRI="#ImilDamirovich"/><Literal>ИСТ</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#instructorName"/><NamedIndividual IRI="#ImilDamirovich"/><Literal>Имиль Дамирович</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#department"/><NamedIndividual IRI="#VeronikaValerievna"/><Literal>ИСТ</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#instructorName"/><NamedIndividual IRI="#VeronikaValerievna"/><Literal>Вероника Валерьевна</Literal></DataPropertyAssertion>
+
+    <!-- Данные: студенты -->
+    <DataPropertyAssertion><DataProperty IRI="#email"/><NamedIndividual IRI="#ivanPetrov"/><Literal>ivan@example.org</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#grade"/><NamedIndividual IRI="#ivanPetrov"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">4.8</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#studentName"/><NamedIndividual IRI="#ivanPetrov"/><Literal>Иван Петров</Literal></DataPropertyAssertion>
+
+    <DataPropertyAssertion><DataProperty IRI="#email"/><NamedIndividual IRI="#mariaSidorova"/><Literal>maria@example.org</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#grade"/><NamedIndividual IRI="#mariaSidorova"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">4.2</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#studentName"/><NamedIndividual IRI="#mariaSidorova"/><Literal>Мария Сидорова</Literal></DataPropertyAssertion>
+
+    <DataPropertyAssertion><DataProperty IRI="#email"/><NamedIndividual IRI="#annaSmirnova"/><Literal>anna@example.org</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#grade"/><NamedIndividual IRI="#annaSmirnova"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">4.9</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#studentName"/><NamedIndividual IRI="#annaSmirnova"/><Literal>Анна Смирнова</Literal></DataPropertyAssertion>
+
+    <DataPropertyAssertion><DataProperty IRI="#email"/><NamedIndividual IRI="#lyubimaEgor"/><Literal>liubomaegor5@gmail.com</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#grade"/><NamedIndividual IRI="#lyubimaEgor"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">4.8</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#studentName"/><NamedIndividual IRI="#lyubimaEgor"/><Literal>Любима Егор</Literal></DataPropertyAssertion>
+
+    <!-- Данные: курсы -->
+    <DataPropertyAssertion><DataProperty IRI="#courseHours"/><NamedIndividual IRI="#oit102"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">4</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#courseTitle"/><NamedIndividual IRI="#oit102"/><Literal>Основы Информационных технологий</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#courseHours"/><NamedIndividual IRI="#ots101"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#courseTitle"/><NamedIndividual IRI="#ots101"/><Literal>Основы Теории Систем</Literal></DataPropertyAssertion>
+
+    <!-- Домены и диапазоны объектных свойств -->
+    <ObjectPropertyDomain><ObjectProperty IRI="#enrolledIn"/><Class IRI="#Student"/></ObjectPropertyDomain>
+    <ObjectPropertyDomain><ObjectProperty IRI="#mentoredBy"/><Class IRI="#Student"/></ObjectPropertyDomain>
+    <ObjectPropertyDomain><ObjectProperty IRI="#teaches"/><Class IRI="#Instructor"/></ObjectPropertyDomain>
+    <ObjectPropertyRange><ObjectProperty IRI="#enrolledIn"/><Class IRI="#Course"/></ObjectPropertyRange>
+    <ObjectPropertyRange><ObjectProperty IRI="#mentoredBy"/><Class IRI="#Instructor"/></ObjectPropertyRange>
+    <ObjectPropertyRange><ObjectProperty IRI="#teaches"/><Class IRI="#Course"/></ObjectPropertyRange>
+
+    <!-- Домены и диапазоны свойств данных -->
+    <DataPropertyDomain><DataProperty IRI="#courseHours"/><Class IRI="#Course"/></DataPropertyDomain>
+    <DataPropertyDomain><DataProperty IRI="#courseTitle"/><Class IRI="#Course"/></DataPropertyDomain>
+    <DataPropertyDomain><DataProperty IRI="#department"/><Class IRI="#Instructor"/></DataPropertyDomain>
+    <DataPropertyDomain><DataProperty IRI="#email"/><Class IRI="#Student"/></DataPropertyDomain>
+    <DataPropertyDomain><DataProperty IRI="#grade"/><Class IRI="#Student"/></DataPropertyDomain>
+    <DataPropertyDomain><DataProperty IRI="#instructorName"/><Class IRI="#Instructor"/></DataPropertyDomain>
+    <DataPropertyDomain><DataProperty IRI="#studentName"/><Class IRI="#Student"/></DataPropertyDomain>
+    <DataPropertyRange><DataProperty IRI="#courseHours"/><Datatype abbreviatedIRI="xsd:integer"/></DataPropertyRange>
+    <DataPropertyRange><DataProperty IRI="#courseTitle"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+    <DataPropertyRange><DataProperty IRI="#department"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+    <DataPropertyRange><DataProperty IRI="#email"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+    <DataPropertyRange><DataProperty IRI="#grade"/><Datatype abbreviatedIRI="xsd:decimal"/></DataPropertyRange>
+    <DataPropertyRange><DataProperty IRI="#instructorName"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+    <DataPropertyRange><DataProperty IRI="#studentName"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+
+    <!-- Правило 1: студент записан на курс -> курс относится к CompletedCourse -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty IRI="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal></Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>Студент завершает курс</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom><Class IRI="#Student"/><Variable abbreviatedIRI=":varS"/></ClassAtom>
+            <ObjectPropertyAtom><ObjectProperty IRI="#enrolledIn"/><Variable abbreviatedIRI=":varS"/><Variable abbreviatedIRI=":varC"/></ObjectPropertyAtom>
+        </Body>
+        <Head>
+            <ClassAtom><Class IRI="#CompletedCourse"/><Variable abbreviatedIRI=":varC"/></ClassAtom>
+        </Head>
+    </DLSafeRule>
+
+    <!-- Правило 2: оценка > 4.5 -> отличник -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty IRI="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal></Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>Высокая оценка -&gt; Отличник</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom><Class IRI="#Student"/><Variable abbreviatedIRI=":varS"/></ClassAtom>
+            <DataPropertyAtom><DataProperty IRI="#grade"/><Variable abbreviatedIRI=":varS"/><Variable abbreviatedIRI=":varG"/></DataPropertyAtom>
+            <BuiltInAtom IRI="http://www.w3.org/2003/11/swrlb#greaterThan">
+                <Variable abbreviatedIRI=":varG"/>
+                <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">4.5</Literal>
+            </BuiltInAtom>
+        </Body>
+        <Head>
+            <ClassAtom><Class IRI="#HighAchiever"/><Variable abbreviatedIRI=":varS"/></ClassAtom>
+        </Head>
+    </DLSafeRule>
+
+    <!-- Русские подписи -->
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#CompletedCourse</IRI><Literal xml:lang="ru">Завершённый_курс</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Course</IRI><Literal xml:lang="ru">Учебный курс</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#HighAchiever</IRI><Literal xml:lang="ru">Отличник</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Instructor</IRI><Literal xml:lang="ru">Преподаватель</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#Student</IRI><Literal xml:lang="ru">Студент</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#courseHours</IRI><Literal xml:lang="ru">Кол-во учебных часов</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#courseTitle</IRI><Literal xml:lang="ru">Название Курса</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#department</IRI><Literal xml:lang="ru">Кафедра</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#email</IRI><Literal xml:lang="ru">Почта</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#enrolledIn</IRI><Literal xml:lang="ru">Обучается_на</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#grade</IRI><Literal xml:lang="ru">Оценка</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#instructorName</IRI><Literal xml:lang="ru">Имя преподавателя</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#mentoredBy</IRI><Literal xml:lang="ru">Курируется</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#studentName</IRI><Literal xml:lang="ru">Имя студента</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:label"/><IRI>#teaches</IRI><Literal xml:lang="ru">Преподаёт</Literal></AnnotationAssertion>
+</Ontology>
